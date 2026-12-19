@@ -1,0 +1,11 @@
+Item,Component,Specification,Quantity,Unit_Cost_INR,Notes
+1,ESP32 DevKit V1,Wi-Fi/BLE Dual-Core MCU,1,450,Main underground sensor node
+2,MQ-4 Gas Sensor,Methane (CH4) Detection Module,1,160,Explosive gas monitoring
+3,MQ-7 Gas Sensor,Carbon Monoxide (CO) Module,1,170,Toxic gas monitoring
+4,MPU6050,6-Axis Accelerometer & Gyro (I2C),1,150,Seismic vibration & collapse detection
+5,DHT22,Temperature & Humidity Sensor,1,240,Mine ambient climate monitoring
+6,Push Button,Industrial Momentary Switch,1,15,Miner SOS rescue trigger
+7,Active Buzzer,5V Piezo Siren,1,30,Local evacuation alarm
+8,LEDs (Green/Yellow/Red),5mm + 220 Ohm resistors,3,15,Zone safety indicators
+9,Li-Po Battery & TP4056,3.7V 2000mAh + Charger,1,380,Backup node power
+10,IP65 Enclosure,Rugged Dust/Moisture Box,1,260,Underground protection

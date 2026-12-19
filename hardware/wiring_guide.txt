@@ -1,0 +1,24 @@
+PRECOGNITION - ESP32 Underground Node Wiring Guide
+=================================================
+
+1. MPU6050 (I2C Seismic Vibration)
+   - VCC -> 3.3V
+   - GND -> GND
+   - SDA -> GPIO 21
+   - SCL -> GPIO 22
+
+2. DHT22 (Temperature & Humidity)
+   - VCC  -> 3.3V
+   - GND  -> GND
+   - DATA -> GPIO 4 (10k pull-up to 3.3V if bare sensor)
+
+3. Gas Sensors
+   - MQ-4 (CH4) VCC -> 5V (VIN), GND -> GND, A0 -> GPIO 34
+   - MQ-7 (CO)  VCC -> 5V (VIN), GND -> GND, A0 -> GPIO 35
+
+4. Rescue SOS & Local Alarms
+   - SOS Button -> GPIO 15 to GND (internal INPUT_PULLUP)
+   - Buzzer     -> GPIO 14 to GND
+   - Green LED  -> GPIO 25 (via 220 Ohm to GND)
+   - Yellow LED -> GPIO 26 (via 220 Ohm to GND)
+   - Red LED    -> GPIO 27 (via 220 Ohm to GND)

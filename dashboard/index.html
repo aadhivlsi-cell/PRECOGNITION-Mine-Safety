@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PRECOGNITION - Mine Safety &amp; Rescue Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b1120; color: #f1f5f9; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
+    .sub { color: #94a3b8; margin-bottom: 20px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: #1e293b; border-radius: 10px; padding: 16px; border-left: 6px solid #22c55e; }
+    .card.WARNING { border-left-color: #f59e0b; }
+    .card.CRITICAL { border-left-color: #ef4444; }
+    .badge { padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .SAFE { background: #166534; }
+    .WARNING { background: #92400e; }
+    .CRITICAL { background: #991b1b; }
+    .meta { color: #cbd5e1; font-size: 0.85rem; margin-top: 6px; }
+    .alerts { color: #fca5a5; font-size: 0.85rem; margin-top: 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>PRECOGNITION &mdash; Mine Safety &amp; Rescue Command Center</h1>
+  <div class="sub">Real-time underground hazard telemetry, AI risk prediction, and rescue dispatch.</div>
+  <div id="grid" class="grid">Waiting for underground node telemetry...</div>
+  <script>
+    async function refresh() {
+      try {
+        const res = await fetch('/api/nodes');
+        const list = await res.json();
+        const grid = document.getElementById('grid');
+        if (!list.length) {
+          grid.innerHTML = '<p>No active mine node telemetry received yet.</p>';
+          return;
+        }
+        grid.innerHTML = list.map(n => `
+          <div class="card ${n.status}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${n.node_id} &bull; ${n.zone || 'N/A'}</strong>
+              <span class="badge ${n.status}">${n.status}</span>
+            </div>
+            <div class="meta">AI Risk Score: <strong>${n.risk_score}</strong> | Last seen: ${n.last_seen}</div>
+            <div class="meta">CH4 ADC: ${n.ch4_adc} | CO ADC: ${n.co_adc}</div>
+            <div class="meta">Temp: ${n.temp_c}&deg;C | Humidity: ${n.humidity}% | Vib: ${n.vib_g}g</div>
+            ${n.alerts && n.alerts.length ? `<div class="alerts">&#9888; ${n.alerts.join(' | ')}</div>` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>

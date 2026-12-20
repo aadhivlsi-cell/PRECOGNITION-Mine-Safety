@@ -1,10 +1,10 @@
-# PRECOGNITION · Mine safety simulator
+# PRECOGNITION — ESP32 mine safety and SOS prototype
 
 **ESP32 · MQTT · Flask**
 
-How does a sensor reading become a rescue alert? Follow gas, temperature, vibration and SOS signals from an ESP32 to a zone dashboard.
+Explore a mine safety prototype that sends gas, vibration, temperature and SOS signals from ESP32 nodes to a Flask dashboard over MQTT.
 
-[Node firmware](firmware/esp32_mine_node.ino) · [Rescue rules](backend/rescue_rules.py) · [Dashboard](dashboard/index.html)
+[Project guide](https://aadhivlsi-cell.github.io/projects/precognition.html) · [Source code](firmware/esp32_mine_node.ino) · [Rescue rules](backend/rescue_rules.py)
 
 Compare a high vibration reading with a manual SOS in the rescue rules. Gas readings are raw ADC values. The training data is synthetic. This educational prototype is unsuitable for live mine safety decisions.
 
@@ -63,6 +63,10 @@ Open `http://127.0.0.1:5000` in a browser to monitor mine zones, AI risk scores,
 - **SAFE** — Normal gas, temperature, and rock-mass vibration levels.
 - **WARNING** — Elevated methane/CO, temperature rise, or early micro-seismic vibration anomaly detected by AI.
 - **CRITICAL / RESCUE** — Gas leak threshold breached, collapse/impact detected, or miner SOS button triggered. Activates local buzzer/strobe and dispatches a rescue alert to the surface dashboard.
+
+## How does a zone alert reach the dashboard?
+
+Each message includes a node ID and zone. The firmware reports raw methane and carbon monoxide sensor readings, acceleration magnitude and a separate SOS flag. The Python backend processes those messages for the dashboard.
 
 ## Try your own version
 

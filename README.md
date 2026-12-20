@@ -1,6 +1,14 @@
-# PRECOGNITION – AI-Based Mine Safety and Rescue System
+# PRECOGNITION · Mine safety simulator
 
-A complete project build package for an underground mine safety, hazard prediction, and emergency rescue system. PRECOGNITION combines **multi-sensor hazard telemetry** (methane, CO, temperature, humidity, seismic vibration/tilt, and worker vitals/SOS) with an **Edge/Cloud AI risk prediction engine**, a **Flask command dashboard**, and **wireless ESP32 firmware**.
+**ESP32 · MQTT · Flask**
+
+How does a sensor reading become a rescue alert? Follow gas, temperature, vibration and SOS signals from an ESP32 to a zone dashboard.
+
+[Node firmware](firmware/esp32_mine_node.ino) · [Rescue rules](backend/rescue_rules.py) · [Dashboard](dashboard/index.html)
+
+Compare a high vibration reading with a manual SOS in the rescue rules. Gas readings are raw ADC values. The training data is synthetic. This educational prototype is unsuitable for live mine safety decisions.
+
+Use a private MQTT broker for your experiments. Keep real credentials and identifying telemetry out of commits.
 
 ## Directory Structure
 ```
@@ -55,3 +63,7 @@ Open `http://127.0.0.1:5000` in a browser to monitor mine zones, AI risk scores,
 - **SAFE** — Normal gas, temperature, and rock-mass vibration levels.
 - **WARNING** — Elevated methane/CO, temperature rise, or early micro-seismic vibration anomaly detected by AI.
 - **CRITICAL / RESCUE** — Gas leak threshold breached, collapse/impact detected, or miner SOS button triggered. Activates local buzzer/strobe and dispatches a rescue alert to the surface dashboard.
+
+## Try your own version
+
+Add a test case for a missing sensor and show how the dashboard distinguishes missing data from a safe reading. Fork the repository to experiment and open an issue with your findings. If this guide helped you build the project, a star helps others find it.
